@@ -8,7 +8,7 @@ developed for AccioJob India AI Open 2026.
 
 ## Project Links
 
-- Live Dashboard: ADD_STREAMLIT_URL_HERE
+- [Live Dashboard](https://zippto-night-owl-souvik.streamlit.app/)
 - [Business Report](reports/final_report.pdf)
 - [CFO Memo](reports/cfo_memo.pdf)
 - [Business Questions and Answers](reports/answer_table.csv)
