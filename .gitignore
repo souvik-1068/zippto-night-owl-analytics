@@ -1,0 +1,34 @@
+
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Local datasets and databases
+data/raw/
+data/processed/
+*.duckdb
+*.duckdb.wal
+*.db
+*.zip
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
