@@ -1,0 +1,113 @@
+city,order_date,model,forecast_orders,lower_bound,upper_bound,forecast_week
+Bengaluru,2026-11-23,Holt-Winters,165.98,143.43,187.99,1
+Bengaluru,2026-11-24,Holt-Winters,171.03,148.48,193.04,1
+Bengaluru,2026-11-25,Holt-Winters,173.96,151.41,195.97,1
+Bengaluru,2026-11-26,Holt-Winters,160.27,137.72,182.28,1
+Bengaluru,2026-11-27,Holt-Winters,170.78,148.23,192.79,1
+Bengaluru,2026-11-28,Holt-Winters,174.75,152.2,196.76,1
+Bengaluru,2026-11-29,Holt-Winters,175.55,153.0,197.56,1
+Bengaluru,2026-11-30,Holt-Winters,165.46,142.91,187.47,2
+Bengaluru,2026-12-01,Holt-Winters,170.54,147.99,192.55,2
+Bengaluru,2026-12-02,Holt-Winters,173.5,150.95,195.5,2
+Bengaluru,2026-12-03,Holt-Winters,159.83,137.28,181.84,2
+Bengaluru,2026-12-04,Holt-Winters,170.36,147.82,192.37,2
+Bengaluru,2026-12-05,Holt-Winters,174.35,151.8,196.36,2
+Bengaluru,2026-12-06,Holt-Winters,175.18,152.63,197.18,2
+Bengaluru,2026-12-07,Holt-Winters,165.1,142.56,187.11,3
+Bengaluru,2026-12-08,Holt-Winters,170.2,147.65,192.21,3
+Bengaluru,2026-12-09,Holt-Winters,173.18,150.63,195.18,3
+Bengaluru,2026-12-10,Holt-Winters,159.53,136.98,181.53,3
+Bengaluru,2026-12-11,Holt-Winters,170.08,147.53,192.08,3
+Bengaluru,2026-12-12,Holt-Winters,174.08,151.53,196.09,3
+Bengaluru,2026-12-13,Holt-Winters,174.92,152.37,196.92,3
+Bengaluru,2026-12-14,Holt-Winters,164.86,142.31,186.87,4
+Bengaluru,2026-12-15,Holt-Winters,169.97,147.42,191.98,4
+Bengaluru,2026-12-16,Holt-Winters,172.96,150.41,194.96,4
+Bengaluru,2026-12-17,Holt-Winters,159.32,136.77,181.33,4
+Bengaluru,2026-12-18,Holt-Winters,169.88,147.33,191.89,4
+Bengaluru,2026-12-19,Holt-Winters,173.89,151.34,195.9,4
+Bengaluru,2026-12-20,Holt-Winters,174.74,152.19,196.75,4
+Gurugram,2026-11-23,Moving Average,88.43,72.44,100.35,1
+Gurugram,2026-11-24,Moving Average,88.43,72.44,100.35,1
+Gurugram,2026-11-25,Moving Average,88.43,72.44,100.35,1
+Gurugram,2026-11-26,Moving Average,88.43,72.44,100.35,1
+Gurugram,2026-11-27,Moving Average,88.43,72.44,100.35,1
+Gurugram,2026-11-28,Moving Average,88.43,72.44,100.35,1
+Gurugram,2026-11-29,Moving Average,88.43,72.44,100.35,1
+Gurugram,2026-11-30,Moving Average,88.43,72.44,100.35,2
+Gurugram,2026-12-01,Moving Average,88.43,72.44,100.35,2
+Gurugram,2026-12-02,Moving Average,88.43,72.44,100.35,2
+Gurugram,2026-12-03,Moving Average,88.43,72.44,100.35,2
+Gurugram,2026-12-04,Moving Average,88.43,72.44,100.35,2
+Gurugram,2026-12-05,Moving Average,88.43,72.44,100.35,2
+Gurugram,2026-12-06,Moving Average,88.43,72.44,100.35,2
+Gurugram,2026-12-07,Moving Average,88.43,72.44,100.35,3
+Gurugram,2026-12-08,Moving Average,88.43,72.44,100.35,3
+Gurugram,2026-12-09,Moving Average,88.43,72.44,100.35,3
+Gurugram,2026-12-10,Moving Average,88.43,72.44,100.35,3
+Gurugram,2026-12-11,Moving Average,88.43,72.44,100.35,3
+Gurugram,2026-12-12,Moving Average,88.43,72.44,100.35,3
+Gurugram,2026-12-13,Moving Average,88.43,72.44,100.35,3
+Gurugram,2026-12-14,Moving Average,88.43,72.44,100.35,4
+Gurugram,2026-12-15,Moving Average,88.43,72.44,100.35,4
+Gurugram,2026-12-16,Moving Average,88.43,72.44,100.35,4
+Gurugram,2026-12-17,Moving Average,88.43,72.44,100.35,4
+Gurugram,2026-12-18,Moving Average,88.43,72.44,100.35,4
+Gurugram,2026-12-19,Moving Average,88.43,72.44,100.35,4
+Gurugram,2026-12-20,Moving Average,88.43,72.44,100.35,4
+Hyderabad,2026-11-23,Moving Average,83.57,67.67,100.01,1
+Hyderabad,2026-11-24,Moving Average,83.57,67.67,100.01,1
+Hyderabad,2026-11-25,Moving Average,83.57,67.67,100.01,1
+Hyderabad,2026-11-26,Moving Average,83.57,67.67,100.01,1
+Hyderabad,2026-11-27,Moving Average,83.57,67.67,100.01,1
+Hyderabad,2026-11-28,Moving Average,83.57,67.67,100.01,1
+Hyderabad,2026-11-29,Moving Average,83.57,67.67,100.01,1
+Hyderabad,2026-11-30,Moving Average,83.57,67.67,100.01,2
+Hyderabad,2026-12-01,Moving Average,83.57,67.67,100.01,2
+Hyderabad,2026-12-02,Moving Average,83.57,67.67,100.01,2
+Hyderabad,2026-12-03,Moving Average,83.57,67.67,100.01,2
+Hyderabad,2026-12-04,Moving Average,83.57,67.67,100.01,2
+Hyderabad,2026-12-05,Moving Average,83.57,67.67,100.01,2
+Hyderabad,2026-12-06,Moving Average,83.57,67.67,100.01,2
+Hyderabad,2026-12-07,Moving Average,83.57,67.67,100.01,3
+Hyderabad,2026-12-08,Moving Average,83.57,67.67,100.01,3
+Hyderabad,2026-12-09,Moving Average,83.57,67.67,100.01,3
+Hyderabad,2026-12-10,Moving Average,83.57,67.67,100.01,3
+Hyderabad,2026-12-11,Moving Average,83.57,67.67,100.01,3
+Hyderabad,2026-12-12,Moving Average,83.57,67.67,100.01,3
+Hyderabad,2026-12-13,Moving Average,83.57,67.67,100.01,3
+Hyderabad,2026-12-14,Moving Average,83.57,67.67,100.01,4
+Hyderabad,2026-12-15,Moving Average,83.57,67.67,100.01,4
+Hyderabad,2026-12-16,Moving Average,83.57,67.67,100.01,4
+Hyderabad,2026-12-17,Moving Average,83.57,67.67,100.01,4
+Hyderabad,2026-12-18,Moving Average,83.57,67.67,100.01,4
+Hyderabad,2026-12-19,Moving Average,83.57,67.67,100.01,4
+Hyderabad,2026-12-20,Moving Average,83.57,67.67,100.01,4
+Mumbai,2026-11-23,Moving Average,158.71,127.48,185.33,1
+Mumbai,2026-11-24,Moving Average,158.71,127.48,185.33,1
+Mumbai,2026-11-25,Moving Average,158.71,127.48,185.33,1
+Mumbai,2026-11-26,Moving Average,158.71,127.48,185.33,1
+Mumbai,2026-11-27,Moving Average,158.71,127.48,185.33,1
+Mumbai,2026-11-28,Moving Average,158.71,127.48,185.33,1
+Mumbai,2026-11-29,Moving Average,158.71,127.48,185.33,1
+Mumbai,2026-11-30,Moving Average,158.71,127.48,185.33,2
+Mumbai,2026-12-01,Moving Average,158.71,127.48,185.33,2
+Mumbai,2026-12-02,Moving Average,158.71,127.48,185.33,2
+Mumbai,2026-12-03,Moving Average,158.71,127.48,185.33,2
+Mumbai,2026-12-04,Moving Average,158.71,127.48,185.33,2
+Mumbai,2026-12-05,Moving Average,158.71,127.48,185.33,2
+Mumbai,2026-12-06,Moving Average,158.71,127.48,185.33,2
+Mumbai,2026-12-07,Moving Average,158.71,127.48,185.33,3
+Mumbai,2026-12-08,Moving Average,158.71,127.48,185.33,3
+Mumbai,2026-12-09,Moving Average,158.71,127.48,185.33,3
+Mumbai,2026-12-10,Moving Average,158.71,127.48,185.33,3
+Mumbai,2026-12-11,Moving Average,158.71,127.48,185.33,3
+Mumbai,2026-12-12,Moving Average,158.71,127.48,185.33,3
+Mumbai,2026-12-13,Moving Average,158.71,127.48,185.33,3
+Mumbai,2026-12-14,Moving Average,158.71,127.48,185.33,4
+Mumbai,2026-12-15,Moving Average,158.71,127.48,185.33,4
+Mumbai,2026-12-16,Moving Average,158.71,127.48,185.33,4
+Mumbai,2026-12-17,Moving Average,158.71,127.48,185.33,4
+Mumbai,2026-12-18,Moving Average,158.71,127.48,185.33,4
+Mumbai,2026-12-19,Moving Average,158.71,127.48,185.33,4
+Mumbai,2026-12-20,Moving Average,158.71,127.48,185.33,4

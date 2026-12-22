@@ -1,0 +1,9 @@
+city,experiment_group,night_customers,repeat_customers,repeat_rate_pct,orders_per_customer,night_aov
+Bengaluru,control,1541,1279,83.0,3.07,473.65
+Bengaluru,free_delivery,1548,1376,88.89,3.45,480.58
+Gurugram,control,780,653,83.72,3.06,470.52
+Gurugram,free_delivery,803,706,87.92,3.55,472.12
+Hyderabad,control,787,645,81.96,3.06,480.8
+Hyderabad,free_delivery,773,676,87.45,3.43,475.86
+Mumbai,control,1318,1108,84.07,3.09,474.24
+Mumbai,free_delivery,1418,1244,87.73,3.46,471.86
