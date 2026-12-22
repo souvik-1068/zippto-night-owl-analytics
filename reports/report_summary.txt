@@ -1,0 +1,159 @@
+
+================================================================================
+reports/data_quality_audit.csv
+================================================================================
+                                issue  rows_affected  rows_before  rows_after                                                           fix
+              Inconsistent city names         102359       340249      340249                  Mapped city aliases to four canonical cities
+         Mixed UTC and IST timestamps         102224       340249      340249           Converted UTC timestamps to IST; retained local IST
+               Duplicate transactions           3702       340249      336547 Verified normalised business fields; retained one transaction
+                    Test transactions            900       336547      335647                         Excluded transactions flagged is_test
+               Cancelled transactions           8661       335647      326986                               Excluded cancelled transactions
+Separate negative refund transactions          10005       326986      316981                   Linked refunds to original delivered orders
+                  Missing promo codes         259991       316981      316981                      Labelled missing promo codes as NO_PROMO
+
+
+================================================================================
+reports/answer_table.csv
+================================================================================
+question_id                                           question                                                                                                                                                                                                                                                                                                                                                                                                                                                    answer
+         Q1     Delivered orders after cleaning (all 16 weeks)                                                                                                                                                                                                                                                                                                                                                                                                                            [{"delivered_orders": 316981}]
+         Q2               Net GMV by city since launch, ranked     [{"city_rank": 1, "city": "Bengaluru", "gross_gmv": 32768928.7, "refunds": 645156.96, "net_gmv": 32123771.74}, {"city_rank": 2, "city": "Mumbai", "gross_gmv": 29750190.0, "refunds": 586162.51, "net_gmv": 29164027.49}, {"city_rank": 3, "city": "Gurugram", "gross_gmv": 17351666.92, "refunds": 334294.26, "net_gmv": 17017372.66}, {"city_rank": 4, "city": "Hyderabad", "gross_gmv": 17133019.82, "refunds": 317167.3, "net_gmv": 16815852.52}]
+         Q3                 Night order share since launch (%)                                                                                                                                                                                                                                                                                                                                                                               [{"total_orders": 173726, "night_orders": 29343, "night_share_pct": 16.89}]
+         Q4                   Night vs day average order value                                                                                                                                                                                                                                                                                                                                            [{"hour_band": "Day", "orders": 144383, "aov": 575.3}, {"hour_band": "Night", "orders": 29343, "aov": 475.08}]
+         Q5           Night vs day on-time delivery percentage                                                                                                                                                                                                                                                               [{"hour_band": "Day", "total_orders": 144383, "on_time_orders": 96136, "on_time_pct": 66.58}, {"hour_band": "Night", "total_orders": 29343, "on_time_orders": 23566, "on_time_pct": 80.31}]
+         Q6         Night vs day contribution margin per order [{"hour_band": "Day", "orders": 144383.0, "net_revenue": 20067264.76, "rider_cost": 5026270.0, "packaging_cost": 1010681.0, "night_store_cost": 0.0, "total_contribution_margin": 14030313.76, "margin_per_order": 97.17}, {"hour_band": "Night", "orders": 29343.0, "net_revenue": 3336581.57, "rider_cost": 1701894.0, "packaging_cost": 205401.0, "night_store_cost": 2060800.0, "total_contribution_margin": -631513.43, "margin_per_order": -21.52}]
+         Q7     City with most negative night margin per order                                                                                                                                                                                                                                                                                                                                            [{"city": "Hyderabad", "orders": 5061.0, "total_contribution_margin": -263896.17, "margin_per_order": -52.14}]
+         Q8                         Night customer repeat rate                                                                                                                                                                                                                                                                                                                                                                     [{"night_customers": 8968, "repeat_customers": 7687, "night_repeat_rate_pct": 85.72}]
+         Q9      Night vs day refund rate as percentage of GMV                                                                                                                                                                                                                                               [{"hour_band": "Day", "gross_gmv": 83063651.18, "refunded_gmv": 1503782.75, "refund_rate_pct": 1.81}, {"hour_band": "Night", "gross_gmv": 13940154.26, "refunded_gmv": 378998.28, "refund_rate_pct": 2.72}]
+        Q10                       Duplicate order rows removed                                                                                                                                                                                                                                                                                                                                                                                                                        [{"duplicate_rows_removed": 3702}]
+        Q11                       Raw rows with UTC timestamps                                                                                                                                                                                                                                                                                                                                                                                                                                [{"raw_utc_rows": 102224}]
+        Q12 Night orders per assigned user and experiment lift                                                                                                                            [{"experiment_group": "control", "assigned_users": 20902, "night_orders": 13589.0, "night_orders_per_assigned_user": 0.650129, "lift_vs_control_pct": 0.0}, {"experiment_group": "free_delivery", "assigned_users": 21098, "night_orders": 15754.0, "night_orders_per_assigned_user": 0.746706, "lift_vs_control_pct": 14.85}]
+
+
+================================================================================
+outputs/margin_by_band.csv
+================================================================================
+hour_band   orders    aov  net_revenue  rider_cost  packaging_cost  night_store_cost  total_contribution_margin  margin_per_order  refund_adjusted_margin_per_order
+      Day 144383.0 575.30  20067264.76   5026270.0       1010681.0               0.0                14030313.76             97.17                             94.88
+    Night  29343.0 475.08   3336581.57   1701894.0        205401.0         2060800.0                 -631513.43            -21.52                            -24.36
+
+
+================================================================================
+outputs/margin_by_city_band.csv
+================================================================================
+     city hour_band  orders         gmv     net_gmv  discounts  goods_margin  delivery_fees  net_revenue  rider_cost  packaging_cost  night_store_cost  total_contribution_margin  margin_per_order  refund_adjusted_margin_per_order
+Bengaluru       Day 48679.0 27962302.45 27450950.65  569550.80    6026405.36       730185.0   6756590.36   1694742.0        340753.0               0.0                 4721095.36             96.98                             94.67
+   Mumbai       Day 44353.0 25506509.35 25039875.45  515594.51    5498001.26       665295.0   6163296.26   1544258.0        310471.0               0.0                 4308567.26             97.14                             94.83
+Hyderabad       Day 25581.0 14712791.02 14453824.82  301868.26    3170403.01       383715.0   3554118.01    890202.0        179067.0               0.0                 2484849.01             97.14                             94.91
+ Gurugram       Day 25770.0 14882048.36 14615217.51  306093.25    3206710.12       386550.0   3593260.12    897068.0        180390.0               0.0                 2515802.12             97.63                             95.35
+Hyderabad     Night  5061.0  2420228.80  2362027.70   56052.32     520118.83        60150.0    580268.83    293538.0         35427.0          515200.0                 -263896.17            -52.14                            -54.67
+ Gurugram     Night  5239.0  2469618.56  2402155.15   57209.25     530730.05        59625.0    590355.05    303862.0         36673.0          515200.0                 -265379.95            -50.65                            -53.49
+   Mumbai     Night  8973.0  4243680.65  4124152.04   96642.38     912348.42       101675.0   1014023.42    520434.0         62811.0          515200.0                  -84421.58             -9.41                            -12.34
+Bengaluru     Night 10070.0  4806626.25  4672821.09  108174.99    1033659.28       118275.0   1151934.28    584060.0         70490.0          515200.0                  -17815.72             -1.77                             -4.69
+
+
+================================================================================
+outputs/experiment/group_summary.csv
+================================================================================
+experiment_group  assigned_users  night_customers  night_conversion_pct  night_orders  night_orders_per_user  night_aov  night_total_margin  night_margin_per_order  night_margin_per_user  day_orders_per_user  day_margin_per_user
+         control           20902             4426             21.175007         13589               0.650129 474.542722      -112991.484618               -8.314923              -5.405774             3.421299           331.537216
+   free_delivery           21098             4542             21.528107         15754               0.746706 475.535941      -518521.944982              -32.913669             -24.576829             3.453929           336.549572
+
+
+================================================================================
+outputs/experiment/randomisation_checks.csv
+================================================================================
+                         test  statistic  p_value  balance_flag
+Sample ratio mismatch (50:50)   0.914667 0.338879         False
+    City distribution balance   2.406157 0.492489         False
+
+
+================================================================================
+outputs/experiment/statistical_tests.csv
+================================================================================
+                              metric    control  treatment  difference   ci_lower   ci_upper  p_value  significant                              method  p_value_holm  significant_holm  relative_lift_pct
+                Night conversion (%)  21.175007  21.528107    0.353100  -0.430719   1.136919 0.377279        False               Two-proportion Z-test      0.825510             False           1.667531
+      Night orders per assigned user   0.650129   0.746706    0.096577   0.066960   0.126193 0.000000         True                        Welch t-test      0.000000              True          14.854998
+                     Night AOV (INR) 474.542722 475.535941    0.993219  -4.160758   6.066879 0.711644        False Customer bootstrap (2000 resamples)      0.825510             False           0.209300
+        Night margin per order (INR)  -8.314923 -32.913669  -24.598747 -26.205453 -22.953535 0.001000         True Customer bootstrap (2000 resamples)      0.004998              True                NaN
+Night margin per assigned user (INR)  -5.405774 -24.576829  -19.171055 -20.499974 -17.842137 0.000000         True                        Welch t-test      0.000000              True                NaN
+        Day orders per assigned user   3.421299   3.453929    0.032630  -0.025978   0.091237 0.275170        False                        Welch t-test      0.825510             False           0.953728
+  Day margin per assigned user (INR) 331.537216 336.549572    5.012357  -1.068733  11.093446 0.106199        False                        Welch t-test      0.424794             False           1.511853
+Total margin per assigned user (INR) 326.131442 311.972743  -14.158699 -20.388552  -7.928845 0.000008         True                        Welch t-test      0.000051              True          -4.341409
+
+
+================================================================================
+outputs/experiment/weekly_lift.csv
+================================================================================
+ launch_week  control_orders_per_user  treatment_orders_per_user  lift_pct
+           1                 0.079370                   0.108399 36.573467
+           2                 0.078892                   0.100341 27.188181
+           3                 0.085111                   0.095364 12.046574
+           4                 0.079035                   0.090435 14.423409
+           5                 0.080136                   0.088302 10.190613
+           6                 0.081475                   0.091667 12.509288
+           7                 0.081858                   0.087970  7.466850
+           8                 0.084250                   0.084226 -0.028864
+
+
+================================================================================
+outputs/forecast/model_evaluation.csv
+================================================================================
+     city          model       mae      rmse  wape_pct  selected
+Bengaluru Seasonal Naive 14.857143 17.697861  8.587944     False
+Bengaluru Moving Average 10.602041 13.242248  6.128347     False
+Bengaluru   Holt-Winters 10.346637 12.828754  5.980715      True
+ Gurugram Seasonal Naive  8.357143 10.545818  9.115699     False
+ Gurugram Moving Average  6.540816  8.076168  7.134509      True
+ Gurugram   Holt-Winters  7.703086  9.544220  8.402275     False
+Hyderabad Seasonal Naive  9.107143 11.857788 10.403917     False
+Hyderabad Moving Average  6.933673  9.170438  7.920965      True
+Hyderabad   Holt-Winters  7.764466  9.121289  8.870055     False
+   Mumbai Seasonal Naive 13.535714 16.929476  8.578542     False
+   Mumbai Moving Average 12.413265 15.284880  7.867167      True
+   Mumbai   Holt-Winters 12.691266 15.813665  8.043356     False
+
+
+================================================================================
+outputs/forecast/weekly_forecast.csv
+================================================================================
+     city  forecast_week  forecast_orders
+Bengaluru              1          1192.32
+Bengaluru              2          1189.22
+Bengaluru              3          1187.09
+Bengaluru              4          1185.62
+ Gurugram              1           619.01
+ Gurugram              2           619.01
+ Gurugram              3           619.01
+ Gurugram              4           619.01
+Hyderabad              1           584.99
+Hyderabad              2           584.99
+Hyderabad              3           584.99
+Hyderabad              4           584.99
+   Mumbai              1          1110.97
+   Mumbai              2          1110.97
+   Mumbai              3          1110.97
+   Mumbai              4          1110.97
+
+
+================================================================================
+outputs/forecast/customer_segments.csv
+================================================================================
+   segment  customers  night_orders        gmv  customer_share_pct
+Occasional       4116       10292.0 4886918.16               45.90
+  Frequent       3571       17770.0 8455509.21               39.82
+  One-time       1281        1281.0  597726.89               14.28
+
+
+================================================================================
+outputs/forecast/customer_behaviour.csv
+================================================================================
+     city experiment_group  night_customers  repeat_customers  repeat_rate_pct  orders_per_customer  night_aov
+Bengaluru          control             1541              1279            83.00                 3.07     473.65
+Bengaluru    free_delivery             1548              1376            88.89                 3.45     480.58
+ Gurugram          control              780               653            83.72                 3.06     470.52
+ Gurugram    free_delivery              803               706            87.92                 3.55     472.12
+Hyderabad          control              787               645            81.96                 3.06     480.80
+Hyderabad    free_delivery              773               676            87.45                 3.43     475.86
+   Mumbai          control             1318              1108            84.07                 3.09     474.24
+   Mumbai    free_delivery             1418              1244            87.73                 3.46     471.86
