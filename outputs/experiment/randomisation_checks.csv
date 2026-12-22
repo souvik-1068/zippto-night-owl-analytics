@@ -1,0 +1,3 @@
+test,statistic,p_value,balance_flag
+Sample ratio mismatch (50:50),0.9146666666666666,0.33887923920748797,False
+City distribution balance,2.4061572696258606,0.4924894781041237,False
