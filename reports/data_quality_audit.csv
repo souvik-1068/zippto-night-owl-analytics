@@ -1,0 +1,8 @@
+issue,rows_affected,rows_before,rows_after,fix
+Inconsistent city names,102359,340249,340249,Mapped city aliases to four canonical cities
+Mixed UTC and IST timestamps,102224,340249,340249,Converted UTC timestamps to IST; retained local IST
+Duplicate transactions,3702,340249,336547,Verified normalised business fields; retained one transaction
+Test transactions,900,336547,335647,Excluded transactions flagged is_test
+Cancelled transactions,8661,335647,326986,Excluded cancelled transactions
+Separate negative refund transactions,10005,326986,316981,Linked refunds to original delivered orders
+Missing promo codes,259991,316981,316981,Labelled missing promo codes as NO_PROMO
