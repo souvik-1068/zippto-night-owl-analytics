@@ -124,6 +124,29 @@ def ask_ai(question):
     )
 
     prompt = f"""
+DATABASE VALUE RULES:
+- hour_band contains exactly 'Day' and 'Night'.
+- Never use '00-04', 'nighttime' or other hour_band values.
+- Night orders must use WHERE hour_band = 'Night'.
+- City names are Bengaluru, Mumbai, Gurugram and Hyderabad.
+- Experiment groups are 'control' and 'free_delivery'.
+
+BUSINESS METRIC RULES:
+- When asked for the worst or best city margin,
+  use margin_per_order unless total margin is explicitly requested.
+- For worst margin, sort margin_per_order ASC.
+- For best margin, sort margin_per_order DESC.
+- All monetary amounts are in Indian rupees (INR).
+
+EXAMPLE:
+Question: Which city has the worst night margin?
+
+SQL:
+SELECT city, margin_per_order
+FROM margin_by_city_band
+WHERE hour_band = 'Night'
+ORDER BY margin_per_order ASC
+LIMIT 1;
 You are a business data analyst for Zippto Night Owl.
 
 Generate exactly one DuckDB SELECT query.
@@ -176,13 +199,18 @@ Rules:
         model=model,
         temperature=0,
         messages=[
+            
             {
                 "role": "system",
                 "content": (
                     "Explain the SQL results concisely. "
                     "Use only the supplied results. "
                     "Do not invent numbers or causal claims. "
-                    "State if the result is empty or incomplete."
+                    "State if the result is empty or incomplete. "
+                    "Answer the business question directly. "
+                    "Use INR for monetary values. "
+                    "Do not discuss SQL row limits unless relevant. "
+                    "Avoid unnecessary technical explanations."
                 )
             },
             {
