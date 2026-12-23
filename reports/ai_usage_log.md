@@ -27,3 +27,20 @@ A second interpretation issue: ChatGPT previously treated the fee-waiver experim
 - Never expose the Groq key. Limit the assistant to safe, read-only aggregate queries; validate outputs and acknowledge unsupported questions.
 - This log records checks supported by the supplied report summary and the conversation. Before submitting, personally verify local tests and the dashboard and update this log with actual testing details.
 
+### AI Error — Incorrect SQL Generation
+
+During live dashboard testing, the Groq chatbot
+generated a filter using hour_band = '00-04'.
+
+The actual database stores this category as 'Night'.
+Consequently, the query returned no results.
+
+The chatbot also selected total contribution margin
+instead of margin per order.
+
+Correction:
+- Added valid database category values to the prompt.
+- Clarified business metric definitions.
+- Compared generated SQL with the verified Q7 query.
+- Retested against the expected Hyderabad result
+  of INR -52.14 per order.
