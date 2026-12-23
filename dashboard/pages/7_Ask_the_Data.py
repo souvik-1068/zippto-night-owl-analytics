@@ -124,6 +124,35 @@ def ask_ai(question):
     )
 
     prompt = f"""
+DATA QUALITY RULES:
+- The data_quality_audit table contains cleaning statistics.
+- The issue column contains exact issue descriptions.
+- The rows_affected column contains the affected row count.
+
+EXACT ISSUE VALUES:
+- 'Duplicate transactions'
+- 'Mixed UTC and IST timestamps'
+- 'Inconsistent city names'
+- 'Test transactions'
+- 'Cancelled transactions'
+- 'Separate negative refund transactions'
+- 'Missing promo codes'
+
+EXAMPLE:
+Question: How many raw UTC rows exist?
+
+SQL:
+SELECT rows_affected AS raw_utc_rows
+FROM data_quality_audit
+WHERE issue = 'Mixed UTC and IST timestamps';
+
+EXAMPLE:
+Question: How many duplicate transactions were removed?
+
+SQL:
+SELECT rows_affected AS duplicates_removed
+FROM data_quality_audit
+WHERE issue = 'Duplicate transactions';
 DATABASE VALUE RULES:
 - hour_band contains exactly 'Day' and 'Night'.
 - Never use '00-04', 'nighttime' or other hour_band values.
