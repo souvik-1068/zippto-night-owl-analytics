@@ -96,6 +96,11 @@ st.page_link(
     label="Ask the Data"
 )
 
+st.page_link(
+    "pages/8_Profitability_Simulator.py",
+    label="Profitability Simulator"
+)
+
 st.divider()
 
 st.caption(
