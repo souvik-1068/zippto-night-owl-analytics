@@ -3,6 +3,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 import streamlit as st
+import plotly.express as px
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data/processed/zippto.duckdb"
@@ -37,20 +38,201 @@ def load_csv(path):
     return pd.read_csv(OUTPUTS / path)
 
 
+
 def setup(title):
 
     st.set_page_config(
         page_title=f"Zippto | {title}",
         page_icon="🌙",
-        layout="wide"
+        layout="wide",
+        initial_sidebar_state="expanded"
     )
+
+    # Consistent chart colours
+
+    px.defaults.color_discrete_sequence = [
+        "#818CF8",
+        "#22D3EE",
+        "#F59E0B",
+        "#22C55E",
+        "#F472B6",
+        "#EF4444"
+    ]
+
+    px.defaults.color_discrete_map = {
+        "Night": "#818CF8",
+        "Day": "#22D3EE",
+        "control": "#94A3B8",
+        "free_delivery": "#818CF8",
+        "Continue": "#22C55E",
+        "Optimise": "#F59E0B",
+        "Review": "#EF4444"
+    }
+
+    st.markdown("""
+    <style>
+
+    .stMainBlockContainer,
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+        max-width: 1500px;
+    }
+
+    [data-testid="stSidebar"] {
+        border-right: 1px solid #263347;
+    }
+
+    [data-testid="stMetric"] {
+        background-color: #151E30;
+        border: 1px solid #263347;
+        padding: 20px;
+        border-radius: 14px;
+        min-height: 120px;
+    }
+
+    [data-testid="stMetricLabel"] {
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+
+    [data-testid="stPlotlyChart"] {
+        border: 1px solid #263347;
+        border-radius: 14px;
+        padding: 6px;
+    }
+
+    [data-testid="stDataFrame"] {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    [data-testid="stPageLink"] {
+        background: #151E30;
+        border: 1px solid #263347;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        padding: 6px 10px;
+    }
+
+    [data-testid="stPageLink"]:hover {
+        border-color: #818CF8;
+    }
+
+    .stButton > button,
+    .stDownloadButton > button {
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+    h1 {
+        font-weight: 750;
+        letter-spacing: -1.5px;
+    }
+
+    h2, h3 {
+        letter-spacing: -0.5px;
+    }
+
+    @media (max-width: 768px) {
+
+        [data-testid="stMetric"] {
+            padding: 12px;
+            min-height: 100px;
+        }
+
+        [data-testid="stMetricValue"] {
+            font-size: 24px;
+        }
+
+    }
+
+    /* Premium dashboard cards */
+
+    [data-testid="stMetric"] {
+        background: linear-gradient(
+            145deg,
+            #172238,
+            #101827
+        );
+        box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+        transition: transform 0.2s ease,
+                    border-color 0.2s ease;
+    }
+
+    [data-testid="stMetric"]:hover {
+        transform: translateY(-3px);
+        border-color: #818CF8;
+    }
+
+    /* Smooth chart borders */
+
+    [data-testid="stPlotlyChart"] {
+        background: #111B2D;
+        border: 1px solid #263347;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    }
+
+    /* Navigation cards */
+
+    [data-testid="stPageLink"] {
+        border-radius: 12px;
+        padding: 10px;
+        transition: background 0.2s ease,
+                    border-color 0.2s ease;
+    }
+
+    [data-testid="stPageLink"]:hover {
+        background: #252B49;
+        border-color: #818CF8;
+    }
+
+    /* Buttons */
+
+    .stButton > button:hover,
+    .stDownloadButton > button:hover {
+        border-color: #818CF8;
+        color: #A5B4FC;
+    }
+
+    /* Chat messages */
+
+    [data-testid="stChatMessage"] {
+        background: #111B2D;
+        border: 1px solid #263347;
+        border-radius: 14px;
+        padding: 12px;
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        [data-testid="stMetric"],
+        [data-testid="stPageLink"] {
+            transition: none;
+        }
+
+        [data-testid="stMetric"]:hover {
+            transform: none;
+        }
+    }
+    
+    </style>
+    """, unsafe_allow_html=True)
 
     st.title(title)
 
     st.caption(
-        "Zippto Night Owl | "
-        "28 Sep – 22 Nov 2026 | IST"
+        "ZIPPTO NIGHT OWL  •  "
+        "28 SEP – 22 NOV 2026  •  IST"
     )
+
 
 
 def money(value):
