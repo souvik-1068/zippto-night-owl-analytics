@@ -44,3 +44,13 @@ Correction:
 - Compared generated SQL with the verified Q7 query.
 - Retested against the expected Hyderabad result
   of INR -52.14 per order.
+
+  ### AI Business Intelligence Assistant
+
+- Powered by Groq.
+- Natural-language question answering.
+- Access to 31 approved analytical sources.
+- Covers profitability, customer behaviour, experiments,
+  forecasting, refunds and delivery performance.
+- Provides supporting data and verified SQL where available.
+- Prevents arbitrary AI-generated SQL execution.
