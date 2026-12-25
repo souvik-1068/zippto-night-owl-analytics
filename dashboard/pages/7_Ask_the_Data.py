@@ -1,4 +1,4 @@
-
+import plotly.express as px
 import json
 import pandas as pd
 import streamlit as st
@@ -100,6 +100,39 @@ SOURCES = {
         "One-time, occasional and frequent customer segments"
     )
 }
+
+SOURCES.update({
+
+    "pre_launch_balance": (
+        "experiment_validation/pre_launch_balance.csv",
+        "Pre-launch customer behaviour balance "
+        "and standardised mean differences"
+    ),
+
+    "weekly_effects": (
+        "experiment_validation/weekly_treatment_effects.csv",
+        "Weekly treatment effects, confidence intervals "
+        "and adjusted significance tests"
+    ),
+
+    "novelty_test": (
+        "experiment_validation/novelty_test.csv",
+        "Formal early versus late treatment effect test"
+    ),
+
+    "incremental_margin": (
+        "experiment_validation/incremental_margin_tests.csv",
+        "Treatment effect on variable contribution margin "
+        "excluding shared fixed store costs"
+    ),
+
+    "fee_verification": (
+        "experiment_validation/delivery_fee_check.csv",
+        "Actual delivery fee comparison by group and hour band"
+    )
+
+})
+
 
 
 # 2. Additional approved SQL queries
@@ -457,43 +490,202 @@ RULES:
     }
 
 
-# 8. Chat interface
 
-st.subheader("AI Business Intelligence Assistant")
+# 8. Automatic chart configuration
 
-with st.expander("What can I ask?", expanded=True):
+CHART_CONFIG = {
 
-    a, b = st.columns(2)
+    "q02": ("city", "net_gmv", None, "bar"),
+    "q04": ("hour_band", "aov", "hour_band", "bar"),
+    "q05": ("hour_band", "on_time_pct", "hour_band", "bar"),
+    "q06": ("hour_band", "margin_per_order", "hour_band", "bar"),
+    "q09": ("hour_band", "refund_rate_pct", "hour_band", "bar"),
 
-    with a:
-        st.markdown("""
-**Profitability**
-- Are night orders profitable?
-- Which city loses the most per night order?
-- What is the most profitable hour?
+    "q12": (
+        "experiment_group",
+        "night_orders_per_assigned_user",
+        "experiment_group",
+        "bar"
+    ),
 
-**Operations**
-- Which city has the highest night refund rate?
-- Compare night and day on-time delivery.
-- How many duplicates were removed?
-        """)
+    "profitability": (
+        "hour_band",
+        "margin_per_order",
+        "hour_band",
+        "bar"
+    ),
 
-    with b:
-        st.markdown("""
-**Customers and experiment**
-- What is the night repeat rate?
-- Is free delivery statistically significant?
-- Do night adopters order more during the day?
+    "city_margin": (
+        "city",
+        "margin_per_order",
+        "hour_band",
+        "bar"
+    ),
 
-**Forecast**
-- Forecast night demand for Mumbai.
-- Which forecasting model performs best?
-        """)
+    "hourly_margin": (
+        "hour",
+        "margin_per_order",
+        "hour_band",
+        "bar"
+    ),
 
-st.caption(
-    "Answers use approved analytical sources. "
-    "The AI cannot execute arbitrary SQL."
-)
+    "weekly_margin": (
+        "launch_week",
+        "margin_per_order",
+        "hour_band",
+        "line"
+    ),
+
+    "experiment": (
+        "experiment_group",
+        "night_orders_per_user",
+        "experiment_group",
+        "bar"
+    ),
+
+    "novelty": (
+        "launch_week",
+        "lift_pct",
+        None,
+        "line"
+    ),
+
+    "forecast": (
+        "forecast_week",
+        "forecast_orders",
+        "city",
+        "bar"
+    ),
+
+    "daily_forecast": (
+        "order_date",
+        "forecast_orders",
+        "city",
+        "line"
+    ),
+
+    "segments": (
+        "segment",
+        "customers",
+        "segment",
+        "bar"
+    ),
+
+    "customer_repeat": (
+        "city",
+        "repeat_rate_pct",
+        "experiment_group",
+        "bar"
+    ),
+
+    "city_performance": (
+        "city",
+        "refund_rate_pct",
+        "hour_band",
+        "bar"
+    ),
+
+    "weekly_effects": (
+        "launch_week",
+        "difference",
+        None,
+        "line"
+    ),
+
+    "fee_verification": (
+        "hour_band",
+        "average_delivery_fee",
+        "experiment_group",
+        "bar"
+    )
+
+}
+
+
+# 9. Dynamic chart generation
+
+def create_chart(source):
+
+    name = source["name"]
+    df = source["data"]
+
+    if name not in CHART_CONFIG:
+        return None
+
+    if len(df) < 2:
+        return None
+
+    x, y, color, chart_type = CHART_CONFIG[name]
+
+    required = [x, y]
+
+    if color:
+        required.append(color)
+
+    if not all(
+        col in df.columns for col in required
+    ):
+        return None
+
+    title = y.replace("_", " ").title()
+
+    options = {
+        "data_frame": df.sort_values(x),
+        "x": x,
+        "y": y,
+        "color": color,
+        "title": title,
+        "labels": {
+            x: x.replace("_", " ").title(),
+            y: title
+        }
+    }
+
+    if chart_type == "line":
+
+        fig = px.line(
+            **options,
+            markers=True
+        )
+
+    else:
+
+        fig = px.bar(
+            **options,
+            barmode="group"
+        )
+
+    # Add confidence intervals where available
+
+    if name == "weekly_effects":
+
+        fig.update_traces(
+            error_y=dict(
+                type="data",
+                symmetric=False,
+                array=(
+                    df.sort_values(x)["ci_upper"]
+                    - df.sort_values(x)[y]
+                ).clip(lower=0),
+
+                arrayminus=(
+                    df.sort_values(x)[y]
+                    - df.sort_values(x)["ci_lower"]
+                ).clip(lower=0)
+            )
+        )
+
+    fig.update_layout(
+        height=350,
+        margin=dict(
+            l=20, r=20, t=55, b=20
+        )
+    )
+
+    return fig
+
+
+# 10. Session state and conversation memory
 
 if "analytics_messages" not in st.session_state:
     st.session_state.analytics_messages = []
@@ -501,10 +693,324 @@ if "analytics_messages" not in st.session_state:
 if "analytics_requests" not in st.session_state:
     st.session_state.analytics_requests = 0
 
-if st.button("Clear conversation"):
 
-    st.session_state.analytics_messages = []
-    st.rerun()
+def contextual_question(question):
+
+    recent = (
+        st.session_state.analytics_messages[-6:]
+    )
+
+    if not recent:
+        return question
+
+    context = []
+
+    for message in recent:
+
+        role = message["role"]
+
+        content = str(
+            message["content"]
+        )[:800]
+
+        context.append(
+            f"{role}: {content}"
+        )
+
+    return (
+        "Previous conversation for reference only:\n"
+        + "\n".join(context)
+        + "\n\nCurrent question:\n"
+        + question
+        + "\n\nAnswer the current question. "
+          "Use previous conversation only to resolve "
+          "references and follow-up questions. "
+          "Verify factual claims using fresh data sources."
+    )
+
+
+# 11. Suggested follow-up questions
+
+def get_suggestions():
+
+    messages = st.session_state.analytics_messages
+
+    if not messages:
+
+        return [
+            "Are night orders profitable?",
+            "Does free delivery improve profitability?",
+            "Forecast night demand for Mumbai."
+        ]
+
+    last = next(
+        (
+            message
+            for message in reversed(messages)
+            if message["role"] == "assistant"
+        ),
+        None
+    )
+
+    names = {
+        source["name"]
+        for source in (
+            last.get("sources", [])
+            if last else []
+        )
+    }
+
+    if names.intersection({
+        "q06",
+        "q07",
+        "profitability",
+        "city_margin",
+        "hourly_margin"
+    }):
+
+        return [
+            "Compare night and day profitability.",
+            "Which city has the worst night margin?",
+            "How much do night store costs contribute?"
+        ]
+
+    if names.intersection({
+        "experiment",
+        "statistics",
+        "q12",
+        "novelty",
+        "novelty_test",
+        "weekly_effects"
+    }):
+
+        return [
+            "Is the treatment effect statistically significant?",
+            "Does the novelty effect decline over time?",
+            "What is the incremental margin effect?"
+        ]
+
+    if names.intersection({
+        "forecast",
+        "daily_forecast",
+        "forecast_models"
+    }):
+
+        return [
+            "Which forecasting model performs best?",
+            "Compare four-week demand across cities.",
+            "What are the forecast limitations?"
+        ]
+
+    return [
+        "What is the night customer repeat rate?",
+        "Which city has the highest night refund rate?",
+        "Do night adopters order more during the day?"
+    ]
+
+
+# 12. Header and controls
+
+st.subheader("AI Business Intelligence Assistant")
+
+st.caption(
+    "Ask follow-up questions, explore charts "
+    "and inspect verified analytical evidence."
+)
+
+a, b = st.columns([3, 1])
+
+with a:
+
+    st.caption(
+        "Powered by Groq · Approved data sources"
+    )
+
+with b:
+
+    if st.button(
+        "Clear Chat",
+        use_container_width=True
+    ):
+
+        st.session_state.analytics_messages = []
+        st.session_state.pop("pending_question", None)
+
+        st.rerun()
+
+# 13. Display answers and evidence
+
+def show_message(message, message_id):
+
+    with st.chat_message(message["role"]):
+
+        st.markdown(message["content"])
+
+        for i, source in enumerate(
+            message.get("sources", [])
+        ):
+
+            df = source["data"]
+
+            label = (
+                source["name"]
+                .replace("_", " ")
+                .title()
+            )
+
+            with st.expander(
+                f"Analytical Evidence: {label}"
+            ):
+
+                chart = create_chart(source)
+
+                if chart is not None:
+
+                    st.plotly_chart(
+                        chart,
+                        use_container_width=True,
+                        key=f"chart_{message_id}_{i}"
+                    )
+
+                st.dataframe(
+                    df,
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+                if source.get("sql"):
+
+                    st.code(
+                        source["sql"],
+                        language="sql"
+                    )
+
+                st.download_button(
+                    "Download Evidence",
+                    df.to_csv(index=False),
+                    file_name=f"{source['name']}.csv",
+                    mime="text/csv",
+                    key=f"download_{message_id}_{i}"
+                )
+
+
+for i, message in enumerate(
+    st.session_state.analytics_messages
+):
+
+    show_message(message, i)
+
+# 14. Clickable suggested questions
+
+def queue_question(question):
+
+    st.session_state.pending_question = question
+
+
+limit_reached = (
+    st.session_state.analytics_requests >= 20
+)
+
+st.caption("Suggested questions")
+
+suggestions = get_suggestions()
+
+columns = st.columns(3)
+
+for i, suggestion in enumerate(suggestions):
+
+    with columns[i]:
+
+        st.button(
+            suggestion,
+            key=f"suggestion_{i}",
+            on_click=queue_question,
+            args=(suggestion,),
+            disabled=limit_reached,
+            use_container_width=True
+        )
+
+# 15. Question input
+
+if limit_reached:
+
+    st.info("Session question limit reached.")
+
+typed_question = st.chat_input(
+    "Ask a question or follow-up...",
+    max_chars=600,
+    disabled=limit_reached
+)
+
+pending_question = st.session_state.pop(
+    "pending_question",
+    None
+)
+
+question = (
+    pending_question or typed_question
+)
+
+# 16. Process the question
+
+if question and not limit_reached:
+
+    # Build context before storing the new question
+
+    full_question = contextual_question(
+        question
+    )
+
+    st.session_state.analytics_requests += 1
+
+    user_message = {
+        "role": "user",
+        "content": question
+    }
+
+    st.session_state.analytics_messages.append(
+        user_message
+    )
+
+    show_message(
+        user_message,
+        len(st.session_state.analytics_messages) - 1
+    )
+
+    with st.spinner(
+        "Analysing verified business data..."
+    ):
+
+        try:
+
+            result = ask_ai(full_question)
+
+            assistant_message = {
+                "role": "assistant",
+                "content": (
+                    result["answer"]
+                    or "No answer was returned."
+                ),
+                "sources": result["sources"]
+            }
+
+            st.session_state.analytics_messages.append(
+                assistant_message
+            )
+
+            st.rerun()
+
+        except Exception as error:
+
+            print(
+                "Ask-the-Data error:",
+                type(error).__name__
+            )
+
+            st.error(
+                "Unable to analyse this question. "
+                "Check Groq configuration, analytical "
+                "data files or API rate limits."
+            )
 
 
 # 9. Display conversation and evidence
