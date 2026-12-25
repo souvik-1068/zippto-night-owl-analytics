@@ -101,6 +101,11 @@ st.page_link(
     label="Profitability Simulator"
 )
 
+st.page_link(
+    "pages/9_Store_Recommendations.py",
+    label="Store Recommendations"
+)
+
 st.divider()
 
 st.caption(

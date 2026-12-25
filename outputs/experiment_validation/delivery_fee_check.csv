@@ -1,0 +1,5 @@
+experiment_group,hour_band,orders,average_delivery_fee,zero_fee_order_pct
+control,Day,71512,15.0,0.0
+free_delivery,Day,72871,15.0,0.0
+control,Night,13589,25.0,0.0
+free_delivery,Night,15754,0.0,100.0
