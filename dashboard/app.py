@@ -106,6 +106,11 @@ st.page_link(
     label="Store Recommendations"
 )
 
+st.page_link(
+    "pages/10_Retention_Cohorts.py",
+    label="Customer Retention Cohorts"
+)
+
 st.divider()
 
 st.caption(
